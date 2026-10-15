@@ -14,6 +14,10 @@ export type AppShellProps = {
   contentClassName?: string;
 };
 
+/**
+ * Locked viewport shell: sidebar stays put at 100dvh; only <main> scrolls.
+ * Root is `h-dvh overflow-hidden` so document/Lenis scroll cannot drag the rail.
+ */
 export function AppShell({
   sidebar,
   header,
@@ -24,7 +28,10 @@ export function AppShell({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className={cn("flex min-h-dvh", className)}>
+    <div
+      data-app-shell=""
+      className={cn("flex h-dvh max-h-dvh overflow-hidden", className)}
+    >
       {mobileOpen ? (
         <button
           type="button"
@@ -36,7 +43,7 @@ export function AppShell({
 
       <div
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex h-dvh transition-transform duration-[280ms] lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex h-dvh max-h-dvh transition-transform duration-[280ms] lg:static lg:translate-x-0",
           "[transition-timing-function:var(--ease-out-expo)]",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
         )}
@@ -44,12 +51,12 @@ export function AppShell({
         <AppSidebar {...sidebar} onNavigate={() => setMobileOpen(false)} />
       </div>
 
-      <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
+      <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <AppHeader {...(header ?? {})} onMenuClick={() => setMobileOpen(true)} />
         <main
           className={cn(
-            "flex min-h-0 min-w-0 flex-1 flex-col",
-            contentClassName ?? "overflow-y-auto",
+            "flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto",
+            contentClassName,
           )}
         >
           {children}

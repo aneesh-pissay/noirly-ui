@@ -16,6 +16,8 @@ export {
   space,
   duration,
   font,
+  fontFace,
+  resolveFontFamily,
   alpha,
   mix,
   contrastRatio,

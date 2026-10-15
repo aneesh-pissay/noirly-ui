@@ -4,6 +4,8 @@ export {
   space,
   duration,
   font,
+  fontFace,
+  resolveFontFamily,
   NOIRLY_THEMES,
   DEFAULT_THEME_ID,
   type NoirlyTokens,
@@ -12,6 +14,8 @@ export {
   type Elevation,
   type ThemeDefinition,
   type ThemePalette,
+  type FontRole,
+  type FontWeightKey,
 } from "./tokens";
 
 export { NoirlyThemeProvider, useTheme, type NoirlyThemeProviderProps } from "./provider";

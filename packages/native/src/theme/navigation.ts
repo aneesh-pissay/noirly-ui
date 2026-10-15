@@ -1,4 +1,5 @@
 import type { NoirlyTokens } from "./tokens";
+import { resolveFontFamily } from "./font";
 
 /**
  * React Navigation `Theme` shape, declared structurally.
@@ -49,9 +50,12 @@ interface NavigationFontStyle {
  * `background` is `bgDeep`, not `bg`: it shows through underneath a screen
  * mid-gesture, and the deeper value reads as space behind the card instead of
  * as a second, slightly-off page.
+ *
+ * Each weight points at its static face file; `fontWeight` stays `"400"` so RN
+ * does not try to synthesise a second axis on top of an already-weighted face.
  */
 export function navigationTheme(tokens: NoirlyTokens): NavigationTheme {
-  const { color, font } = tokens;
+  const { color } = tokens;
   return {
     dark: tokens.scheme === "dark",
     colors: {
@@ -63,10 +67,10 @@ export function navigationTheme(tokens: NoirlyTokens): NavigationTheme {
       notification: color.accent,
     },
     fonts: {
-      regular: { fontFamily: font.sans, fontWeight: "400" },
-      medium: { fontFamily: font.sans, fontWeight: "500" },
-      bold: { fontFamily: font.sans, fontWeight: "600" },
-      heavy: { fontFamily: font.sans, fontWeight: "700" },
+      regular: { fontFamily: resolveFontFamily("sans", 400), fontWeight: "400" },
+      medium: { fontFamily: resolveFontFamily("sans", 500), fontWeight: "400" },
+      bold: { fontFamily: resolveFontFamily("sans", 600), fontWeight: "400" },
+      heavy: { fontFamily: resolveFontFamily("sans", 700), fontWeight: "400" },
     },
   };
 }

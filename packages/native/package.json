@@ -1,6 +1,6 @@
 {
   "name": "@noirly-dev/ui-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Noirly design system for React Native — the same seven palettes as @noirly-dev/ui, rendered natively",
   "type": "module",
   "sideEffects": false,

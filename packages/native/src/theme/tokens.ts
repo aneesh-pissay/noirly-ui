@@ -6,6 +6,10 @@ import {
   type ThemePalette,
 } from "@noirly-dev/ui/themes";
 import { alpha, mix } from "./color";
+import { font, resolveFontFamily } from "./font";
+
+export type { FontRole, FontWeightKey } from "./font";
+export { font, fontFace, resolveFontFamily } from "./font";
 
 export type ColorScheme = "light" | "dark";
 
@@ -83,22 +87,12 @@ export const duration = {
   slow: 620,
 } as const;
 
-/**
- * Font *family names*, not files. A bare React Native app has to ship the TTFs
- * and register them (react-native.config.js assets + `npx react-native-asset`);
- * until it does, these names resolve to the platform default rather than
- * throwing, which is why there is no hard failure if fonts are missing.
- */
-export const font = {
-  display: "Fraunces",
-  sans: "HankenGrotesk",
-  mono: "JetBrainsMono",
-} as const;
-
 function buildTypography() {
   return {
+    // Display faces ship as the 600/700 static files (matching web `.page-title`
+    // / `.display-lg`). Intermediate `fontWeight` on top of those would fake-bold.
     displayXl: { fontFamily: font.display, fontSize: 40, lineHeight: 42, letterSpacing: -1.2 },
-    displayLg: { fontFamily: font.display, fontSize: 32, lineHeight: 35, letterSpacing: -0.9 },
+    displayLg: { fontFamily: resolveFontFamily("display", 700), fontSize: 32, lineHeight: 35, letterSpacing: -0.9 },
     pageTitle: { fontFamily: font.display, fontSize: 26, lineHeight: 29, letterSpacing: -0.7 },
     sectionTitle: { fontFamily: font.display, fontSize: 17, lineHeight: 21, letterSpacing: -0.3 },
     statValue: { fontFamily: font.display, fontSize: 28, lineHeight: 30, letterSpacing: -0.8 },
