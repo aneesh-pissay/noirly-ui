@@ -29,14 +29,16 @@ export function Stat({ label, value, delta, trend = "flat", caption, className }
       <p className="stat-label">{label}</p>
       <p className="stat-value">{value}</p>
       {delta || caption ? (
-        <p className="flex items-baseline gap-2">
+        <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           {delta ? (
             <span className="stat-delta" data-trend={trend}>
               <span aria-hidden>{ARROW[trend]}</span>
               {delta}
             </span>
           ) : null}
-          {caption ? <span className="meta">{caption}</span> : null}
+          {caption ? (
+            <span className="text-[0.8125rem] leading-5 text-[var(--text-muted)]">{caption}</span>
+          ) : null}
         </p>
       ) : null}
     </div>

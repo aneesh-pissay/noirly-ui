@@ -11,6 +11,7 @@ import { DataTable, type DataTableColumn } from "../ui/data-table.js";
 import { Tabs } from "../ui/tabs.js";
 import { EmptyState } from "../ui/empty-state.js";
 import { SkeletonRows } from "../ui/skeleton.js";
+import { SidebarBrand } from "./sidebar-brand.js";
 
 const meta = {
   title: "Shell/AppShell",
@@ -46,23 +47,19 @@ const groups = [
 ];
 
 const brand = (
-  <div className="flex items-center gap-2.5">
-    <span className="flex h-7 w-7 items-center justify-center rounded-[var(--r-sm)] bg-[var(--accent-soft)] font-display text-sm font-semibold text-[var(--accent)]">
-      N
-    </span>
-    <span className="flex min-w-0 flex-col leading-tight">
-      <span className="truncate font-display text-sm font-semibold tracking-tight">Noirly</span>
-      <span className="meta text-[0.625rem]">Ledger</span>
-    </span>
-  </div>
+  <SidebarBrand
+    logo={<span className="font-display text-[0.9375rem] font-medium">L</span>}
+    title="Ledger"
+    subtitle="Household"
+  />
 );
 
 const footer = (
-  <div className="flex items-center gap-2.5 px-1">
-    <Avatar name="Aneesh Pissay" />
-    <span className="flex min-w-0 flex-col leading-tight">
-      <span className="truncate text-[0.8125rem] font-medium">Aneesh Pissay</span>
-      <span className="meta text-[0.625rem]">Owner</span>
+  <div className="flex items-center gap-2 px-1">
+    <Avatar name="Riya Menon" />
+    <span className="flex min-w-0 flex-col">
+      <span className="truncate text-[0.8125rem] font-medium leading-5">Riya Menon</span>
+      <span className="text-[0.75rem] leading-4 text-[var(--text-muted)]">Owner</span>
     </span>
   </div>
 );
@@ -92,7 +89,7 @@ const columns: DataTableColumn<Account>[] = [
     hideOnMobile: true,
     cell: (r) => (
       <Badge dot tone={r.status === "active" ? "positive" : "neutral"}>
-        {r.status}
+        {r.status === "active" ? "Active" : "Syncing"}
       </Badge>
     ),
   },
@@ -105,19 +102,19 @@ export const Ledger: Story = {
     sidebar: { brand, groups, footer },
     header: {
       breadcrumb: [{ label: "Ledger", href: "/" }, { label: "Accounts" }],
-      brand: <span className="font-display text-sm font-semibold">Accounts</span>,
+      brand: <span className="text-[0.9375rem] font-medium">Accounts</span>,
       onCommandClick: () => {},
-      actions: <Avatar name="Aneesh Pissay" />,
+      actions: <Avatar name="Riya Menon" />,
     },
     children: (
       <PageContainer>
         <PageHeader
-          eyebrow="Accounts · 4 active"
+          eyebrow="4 active, 1 syncing"
           title="Accounts"
-          lead="Everything you own and owe, reconciled every few hours."
+          lead="What you own and owe, reconciled every few hours"
           action={
             <>
-              <Button variant="ghost" size="sm">
+              <Button variant="secondary" size="sm">
                 Import
               </Button>
               <Button size="sm">Add account</Button>
@@ -151,7 +148,7 @@ export const Ledger: Story = {
           <DataTable columns={columns} rows={accounts} rowKey={(r) => r.id} caption="Accounts" />
         </Card>
 
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
           <Card>
             <CardHeader>
               <CardTitle>Recent activity</CardTitle>

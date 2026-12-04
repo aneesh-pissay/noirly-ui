@@ -28,7 +28,7 @@ export function Dialog({ open, title, onClose, children, className }: DialogProp
       <button
         type="button"
         aria-label="Close dialog"
-        className="absolute inset-0 bg-[var(--bg)]/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/50"
         onClick={onClose}
       />
       <div
@@ -36,23 +36,24 @@ export function Dialog({ open, title, onClose, children, className }: DialogProp
         aria-modal="true"
         aria-labelledby="noirly-dialog-title"
         className={cn(
-          "surface grain relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-[var(--r-lg)] border border-[var(--hairline)] p-5 shadow-[var(--elev-2)] sm:max-w-lg",
+          "surface surface-lift relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-[var(--r-xl)] p-6 sm:max-w-lg",
           className,
         )}
       >
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2
             id="noirly-dialog-title"
-            className="font-display text-xl font-semibold tracking-tight"
+            className="font-display text-xl font-medium"
           >
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            aria-label="Close"
+            className="focusable inline-flex items-center gap-2 rounded-[var(--r-xs)] text-[0.8125rem] text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
           >
-            Esc
+            Close <kbd className="kbd">Esc</kbd>
           </button>
         </div>
         {children}

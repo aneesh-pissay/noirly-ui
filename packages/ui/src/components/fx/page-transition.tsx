@@ -8,7 +8,9 @@ import {
 } from "../../hooks/use-transition-state.js";
 
 /**
- * Accent shutter that wipes the screen on every route change.
+ * A short background fade over a route change. Opt-in since 0.4.0: it was an
+ * accent shutter that wiped the whole screen, which drew more attention than
+ * the page it was revealing.
  *
  * A note on what the app router can and cannot tell us: `usePathname()` updates
  * *after* the new route has committed. There is no "navigation started" signal
@@ -32,10 +34,10 @@ interface Timing {
   exit: number;
 }
 
-const FULL: Timing = { enter: 380, hold: 80, exit: 420 };
+const FULL: Timing = { enter: 150, hold: 60, exit: 150 };
 /** Reduced motion swaps the wipe for a cross-fade; the hold is unchanged so the
  *  route still gets its beat to paint. */
-const REDUCED_TIMING: Timing = { enter: 200, hold: 80, exit: 200 };
+const REDUCED_TIMING: Timing = { enter: 150, hold: 60, exit: 150 };
 
 /** Wordmark in at 0.15s, out 0.1s before the exit begins. */
 const MARK_IN = 150;

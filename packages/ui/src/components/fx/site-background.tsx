@@ -1,24 +1,10 @@
 /**
- * Ambient page background.
+ * Page background.
  *
- * Sits behind every route as a single fixed layer at z-index -1, so the page
- * reads as a lit space rather than one flat --bg from header to footer. Pure
- * CSS (see the "Ambient page background" block in styles.css) — no client
- * JavaScript, no scroll listeners, and the drift animation is neutralised by
- * the global prefers-reduced-motion rule.
+ * One fixed, flat layer of --bg at z-index -1. It used to stack drifting
+ * accent blobs, a grid, a vignette and grain; those are gone, and the element
+ * stays so layouts that render it keep the same stacking.
  */
 export function SiteBackground() {
-  return (
-    <div aria-hidden className="site-bg">
-      <div className="site-bg-wash" />
-      <div className="site-bg-grid" />
-      <div>
-        <span className="site-bg-blob site-bg-blob-a" />
-        <span className="site-bg-blob site-bg-blob-b" />
-        <span className="site-bg-blob site-bg-blob-c" />
-      </div>
-      <div className="site-bg-vignette" />
-      <div className="site-bg-grain" />
-    </div>
-  );
+  return <div aria-hidden className="site-bg" />;
 }

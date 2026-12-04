@@ -8,7 +8,7 @@ import { cn } from "../../lib/utils.js";
 export type AppNavItem = {
   href: string;
   label: string;
-  icon?: ComponentType<{ size?: number; className?: string }>;
+  icon?: ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
   match?: "exact" | "prefix";
   /** Trailing count — unread, overdue, pending. */
   badge?: number | string;
@@ -57,10 +57,10 @@ function NavLink({
       aria-current={active ? "page" : undefined}
       className="nav-item focusable"
     >
-      {Icon ? <Icon size={15} className="shrink-0 opacity-90" /> : null}
+      {Icon ? <Icon size={16} strokeWidth={1.5} className="shrink-0 text-[var(--text-muted)]" /> : null}
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {badge !== undefined && badge !== 0 ? (
-        <span className="meta shrink-0 text-[0.6875rem]">{badge}</span>
+        <span className="meta shrink-0">{badge}</span>
       ) : null}
     </Link>
   );
@@ -69,10 +69,9 @@ function NavLink({
 /**
  * Primary navigation.
  *
- * The active row is marked by a 2px accent rule on its leading edge plus a
- * faint accent wash — not a solid filled pill. At 36px tall a filled pill eats
- * the whitespace the rest of the layout is built on, and it makes the accent
- * (which everything else uses as *light*) suddenly read as paint.
+ * The active row is marked by the Noirly signature: a 2px accent rule on its
+ * leading edge and a small surface step. The label stays in the text colour;
+ * the accent is the one lit thing that says where you are.
  *
  * `groups` is preferred over `items`; a flat list of more than about six
  * destinations stops being scannable. `items` stays for callers that have not
@@ -94,15 +93,15 @@ export function AppSidebar({
     <aside
       className={cn(
         "flex h-dvh min-h-dvh w-[264px] shrink-0 flex-col overflow-hidden",
-        "border-r border-[var(--hairline)] bg-[var(--surface)]/70 backdrop-blur-xl",
+        "border-r border-[var(--hairline)] bg-[var(--bg-deep)]",
         className,
       )}
     >
-      {brand ? <div className="shrink-0 px-4 pt-4 pb-3">{brand}</div> : null}
+      {brand ? <div className="flex h-14 shrink-0 items-center px-4">{brand}</div> : null}
 
       {children ? <div className="shrink-0 px-4 pb-3">{children}</div> : null}
 
-      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-3 py-2">
+      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-3 py-2">
         {sections.map((section, i) => (
           <nav key={section.label ?? `group-${i}`} aria-label={section.label}>
             {section.label ? <p className="nav-group-label">{section.label}</p> : null}

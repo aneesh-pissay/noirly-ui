@@ -11,7 +11,7 @@ export interface NoirlyExperienceProps {
   children: ReactNode;
   /** Wordmark shown on the shutter during a route change. */
   mark?: string;
-  /** Ambient lit background behind every route. */
+  /** Flat page background behind every route. */
   background?: boolean;
   /** Branded two-part cursor. Fine pointers only; touch keeps the system cursor. */
   cursor?: boolean;
@@ -28,6 +28,11 @@ export interface NoirlyExperienceProps {
 
 /**
  * The whole Noirly presentation layer in one wrapper.
+ *
+ * Quiet by default since 0.4.0: a flat background and the motion provider.
+ * The custom cursor, pointer spotlight, route fade and smooth scroll are
+ * still here as opt-in props, but nothing loops or follows the pointer unless
+ * an app asks for it.
  *
  * Order matters and is the reason this exists rather than each app assembling
  * the parts itself:
@@ -50,10 +55,10 @@ export function NoirlyExperience({
   children,
   mark = "Noirly",
   background = true,
-  cursor = true,
-  spotlight = true,
-  pageTransition = true,
-  smoothScroll = true,
+  cursor = false,
+  spotlight = false,
+  pageTransition = false,
+  smoothScroll = false,
 }: NoirlyExperienceProps) {
   const content = pageTransition ? (
     <PageTransition mark={mark}>{children}</PageTransition>

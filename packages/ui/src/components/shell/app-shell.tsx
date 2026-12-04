@@ -36,15 +36,15 @@ export function AppShell({
         <button
           type="button"
           aria-label="Close navigation"
-          className="fixed inset-0 z-30 bg-[var(--bg-deep)]/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-black/50 lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       ) : null}
 
       <div
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex h-dvh max-h-dvh transition-transform duration-[280ms] lg:static lg:translate-x-0",
-          "[transition-timing-function:var(--ease-out-expo)]",
+          "fixed inset-y-0 left-0 z-40 flex h-dvh max-h-dvh transition-transform duration-200 lg:static lg:translate-x-0",
+          "[transition-timing-function:var(--ease)]",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >

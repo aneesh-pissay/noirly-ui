@@ -13,49 +13,41 @@ export interface ThemeDefinition {
   dark: ThemePalette;
 }
 
+/**
+ * One graphite ramp under every palette.
+ *
+ * A palette used to tint the whole page: forest was green-black, violet was
+ * purple-black. People sit in these apps for an hour at a time, so the
+ * surfaces stay neutral and a palette now changes only the accent: the one
+ * lit thing on the desk. `bg`, `surface` and `text` are still part of
+ * `ThemePalette` so existing callers and the contrast gate keep working; they
+ * are the same graphite values for every theme.
+ */
+const GRAPHITE_LIGHT = { bg: "#fafafa", surface: "#ffffff", text: "#171717" } as const;
+const GRAPHITE_DARK = { bg: "#141415", surface: "#19191b", text: "#ededed" } as const;
+
+function palette(
+  id: string,
+  name: string,
+  light: { accent: string; accentInk: string },
+  dark: { accent: string; accentInk: string },
+): ThemeDefinition {
+  return {
+    id,
+    name,
+    light: { ...GRAPHITE_LIGHT, ...light },
+    dark: { ...GRAPHITE_DARK, ...dark },
+  };
+}
+
 export const NOIRLY_THEMES: ThemeDefinition[] = [
-  {
-    id: "blue",
-    name: "Ocean Blue",
-    light: { bg: "#fafaf9", surface: "#ffffff", text: "#08080a", accent: "#1d4ed8", accentInk: "#ffffff" },
-    dark: { bg: "#050506", surface: "#0c0c0e", text: "#f7f7f5", accent: "#7ca6ff", accentInk: "#06121f" },
-  },
-  {
-    id: "gold",
-    name: "Warm Gold",
-    light: { bg: "#faf8f2", surface: "#fffef8", text: "#222222", accent: "#8a6b00", accentInk: "#ffffff" },
-    dark: { bg: "#0a0a08", surface: "#121210", text: "#f5f3ea", accent: "#ffe66d", accentInk: "#222222" },
-  },
-  {
-    id: "forest",
-    name: "Forest Green",
-    light: { bg: "#f7faf8", surface: "#ffffff", text: "#0a1a12", accent: "#047857", accentInk: "#ffffff" },
-    dark: { bg: "#040a07", surface: "#0b1410", text: "#ecfdf5", accent: "#34d399", accentInk: "#052e1f" },
-  },
-  {
-    id: "coral",
-    name: "Coral Ember",
-    light: { bg: "#faf8f7", surface: "#ffffff", text: "#1a0a08", accent: "#c2410c", accentInk: "#ffffff" },
-    dark: { bg: "#0a0605", surface: "#140c0a", text: "#fff5f2", accent: "#ff8a7a", accentInk: "#2a0a06" },
-  },
-  {
-    id: "violet",
-    name: "Soft Violet",
-    light: { bg: "#f9f8fc", surface: "#ffffff", text: "#120a1f", accent: "#6d28d9", accentInk: "#ffffff" },
-    dark: { bg: "#07050c", surface: "#100d18", text: "#f5f0ff", accent: "#a78bfa", accentInk: "#1a0a2e" },
-  },
-  {
-    id: "teal",
-    name: "Deep Teal",
-    light: { bg: "#f6fbfb", surface: "#ffffff", text: "#082120", accent: "#0f766e", accentInk: "#ffffff" },
-    dark: { bg: "#040c0b", surface: "#0a1413", text: "#ecfeff", accent: "#2dd4bf", accentInk: "#042f2e" },
-  },
-  {
-    id: "rose",
-    name: "Rose Quartz",
-    light: { bg: "#faf7f8", surface: "#ffffff", text: "#1a0810", accent: "#be123c", accentInk: "#ffffff" },
-    dark: { bg: "#0a0507", surface: "#140a0e", text: "#fff1f4", accent: "#fb7185", accentInk: "#2a0610" },
-  },
+  palette("blue", "Ocean Blue", { accent: "#1d4ed8", accentInk: "#ffffff" }, { accent: "#7ca6ff", accentInk: "#06121f" }),
+  palette("gold", "Warm Gold", { accent: "#7a5e00", accentInk: "#ffffff" }, { accent: "#ffe66d", accentInk: "#1a1600" }),
+  palette("forest", "Forest Green", { accent: "#047857", accentInk: "#ffffff" }, { accent: "#34d399", accentInk: "#052e1f" }),
+  palette("coral", "Coral Ember", { accent: "#c2410c", accentInk: "#ffffff" }, { accent: "#ff8a7a", accentInk: "#2a0a06" }),
+  palette("violet", "Soft Violet", { accent: "#6d28d9", accentInk: "#ffffff" }, { accent: "#a78bfa", accentInk: "#1a0a2e" }),
+  palette("teal", "Deep Teal", { accent: "#0f766e", accentInk: "#ffffff" }, { accent: "#2dd4bf", accentInk: "#042f2e" }),
+  palette("rose", "Rose Quartz", { accent: "#be123c", accentInk: "#ffffff" }, { accent: "#fb7185", accentInk: "#2a0610" }),
 ];
 
 export const DEFAULT_THEME_ID = "gold";
@@ -82,30 +74,10 @@ function softAccent(hex: string, opacity: number): string {
 export function buildThemeCss(theme: ThemeDefinition): string {
   const { light: l, dark: d } = theme;
 
-  return `:root {
-  --bg: ${l.bg};
-  --bg-deep: color-mix(in srgb, ${l.bg} 88%, ${l.text} 12%);
-  --surface: ${l.surface};
-  --surface-2: color-mix(in srgb, ${l.surface} 92%, ${l.text} 8%);
-  --text: ${l.text};
-  --text-secondary: rgb(${hexToRgb(l.text)} / 0.66);
-  --text-muted: rgb(${hexToRgb(l.text)} / 0.58);
-  --hairline: rgb(${hexToRgb(l.text)} / 0.1);
-  --hairline-strong: rgb(${hexToRgb(l.text)} / 0.18);
-  --accent: ${l.accent};
-  --accent-ink: ${l.accentInk};
-  --accent-soft: ${softAccent(l.accent, 0.1)};
-  --card-gradient: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.9) 0%,
-    color-mix(in srgb, ${l.surface} 72%, ${l.bg} 28%) 100%
-  );
-  --card-sheen: inset 0 1px 0 0 rgb(255 255 255 / 0.9);
-  --elev-1: 0 1px 2px -1px rgb(${hexToRgb(l.text)} / 0.08), 0 4px 12px -6px rgb(${hexToRgb(l.text)} / 0.1);
-  --elev-2: 0 2px 4px -2px rgb(${hexToRgb(l.text)} / 0.08), 0 18px 40px -20px rgb(${hexToRgb(l.text)} / 0.18);
-  --elev-3: 0 4px 8px -4px rgb(${hexToRgb(l.text)} / 0.1), 0 32px 64px -28px rgb(${hexToRgb(l.text)} / 0.24);
-  --glow: rgb(${hexToRgb(l.text)} / 0.06);
-  --grain-opacity: 0.035;
+  // Shared by both schemes: shadcn-compatible aliases and retired effect
+  // tokens. The retired ones stay defined (as flat values) so an app that
+  // still reads them renders a plain surface instead of an unset variable.
+  const aliases = `
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--surface);
@@ -119,55 +91,54 @@ export function buildThemeCss(theme: ThemeDefinition): string {
   --muted: var(--surface-2);
   --muted-foreground: var(--text-muted);
   --accent-foreground: var(--accent-ink);
-  --destructive: #dc2626;
-  --positive: #0a7a45;
-  --negative: #a65f00;
   --border: var(--hairline);
   --input: var(--hairline-strong);
   --ring: var(--accent);
+  --card-gradient: var(--surface);
+  --card-sheen: none;
+  --glow: transparent;
+  --grain-opacity: 0;`;
+
+  return `:root {
+  --bg: ${l.bg};
+  --bg-deep: #f4f4f5;
+  --surface: ${l.surface};
+  --surface-2: #f4f4f5;
+  --surface-3: #ececee;
+  --text: ${l.text};
+  --text-secondary: #525252;
+  --text-muted: #6b6b6b;
+  --hairline: rgb(${hexToRgb(l.text)} / 0.08);
+  --hairline-strong: rgb(${hexToRgb(l.text)} / 0.14);
+  --accent: ${l.accent};
+  --accent-ink: ${l.accentInk};
+  --accent-soft: ${softAccent(l.accent, 0.08)};
+  --elev-1: 0 1px 2px rgb(0 0 0 / 0.05);
+  --elev-2: 0 8px 24px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04);
+  --elev-3: 0 16px 40px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.04);
+  --destructive: #dc2626;
+  --positive: #16a34a;
+  --negative: #b45309;${aliases}
 }
 .dark {
   --bg: ${d.bg};
-  --bg-deep: #000000;
+  --bg-deep: #0f0f10;
   --surface: ${d.surface};
-  --surface-2: color-mix(in srgb, ${d.surface} 88%, ${d.text} 12%);
+  --surface-2: #232325;
+  --surface-3: #2b2b2e;
   --text: ${d.text};
-  --text-secondary: rgb(${hexToRgb(d.text)} / 0.68);
-  --text-muted: rgb(${hexToRgb(d.text)} / 0.49);
-  --hairline: rgb(${hexToRgb(d.text)} / 0.09);
-  --hairline-strong: rgb(${hexToRgb(d.text)} / 0.18);
+  --text-secondary: #a1a1a6;
+  --text-muted: #8a8a90;
+  --hairline: rgb(${hexToRgb(d.text)} / 0.08);
+  --hairline-strong: rgb(${hexToRgb(d.text)} / 0.14);
   --accent: ${d.accent};
   --accent-ink: ${d.accentInk};
-  --accent-soft: ${softAccent(d.accent, 0.14)};
-  --card-gradient: linear-gradient(
-    180deg,
-    rgb(${hexToRgb(d.text)} / 0.055) 0%,
-    rgb(${hexToRgb(d.text)} / 0.012) 100%
-  );
-  --card-sheen: inset 0 1px 0 0 rgb(${hexToRgb(d.text)} / 0.07);
-  --elev-1: 0 1px 2px -1px rgb(0 0 0 / 0.6), 0 4px 12px -6px rgb(0 0 0 / 0.5);
-  --elev-2: 0 2px 4px -2px rgb(0 0 0 / 0.6), 0 18px 40px -20px rgb(0 0 0 / 0.7);
-  --elev-3: 0 4px 8px -4px rgb(0 0 0 / 0.6), 0 32px 64px -28px rgb(0 0 0 / 0.8);
-  --glow: rgb(${hexToRgb(d.text)} / 0.08);
-  --grain-opacity: 0.05;
-  --background: var(--bg);
-  --foreground: var(--text);
-  --card: var(--surface);
-  --card-foreground: var(--text);
-  --popover: var(--surface);
-  --popover-foreground: var(--text);
-  --primary: var(--text);
-  --primary-foreground: var(--bg);
-  --secondary: var(--surface-2);
-  --secondary-foreground: var(--text);
-  --muted: var(--surface-2);
-  --muted-foreground: var(--text-muted);
-  --accent-foreground: var(--accent-ink);
-  --destructive: #f87171;
-  --positive: #7dd3a8;
-  --negative: #e8a87c;
-  --border: var(--hairline);
-  --input: var(--hairline-strong);
-  --ring: var(--accent);
+  --accent-soft: ${softAccent(d.accent, 0.1)};
+  --elev-1: none;
+  --elev-2: 0 12px 32px rgb(0 0 0 / 0.4);
+  --elev-3: 0 24px 56px rgb(0 0 0 / 0.5);
+  --destructive: #e5484d;
+  --positive: #4cc38a;
+  --negative: #e5a05c;${aliases}
 }`;
 }

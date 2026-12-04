@@ -1,6 +1,6 @@
 # noirly-ui
 
-Shared Noirly design system for web apps: dark gold tokens, theme palettes, and React UI components.
+Shared Noirly design system for web apps: a graphite ramp, one accent per palette, and React UI components.
 
 ## Package
 

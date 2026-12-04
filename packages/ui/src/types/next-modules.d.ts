@@ -11,6 +11,7 @@ declare module "next/link" {
 
 declare module "next/navigation" {
   export function usePathname(): string;
+  export function useServerInsertedHTML(callback: () => React.ReactNode): void;
 }
 
 declare module "next/font/google" {

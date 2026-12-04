@@ -7,10 +7,11 @@ const buttonVariants = cva("btn", {
   variants: {
     variant: {
       default: "btn-solid",
+      /** Raised outline. The second action next to a primary. */
       secondary: "btn-ghost",
-      ghost: "btn-ghost",
-      destructive:
-        "rounded-full border border-red-500/20 bg-red-500/10 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-red-400 hover:bg-red-500/20",
+      /** Borderless. Toolbars, row actions, "Cancel". */
+      ghost: "btn-quiet",
+      destructive: "btn-danger",
     },
     size: {
       default: "",

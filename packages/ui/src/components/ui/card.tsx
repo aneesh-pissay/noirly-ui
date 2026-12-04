@@ -4,14 +4,11 @@ import { cn } from "../../lib/utils.js";
 type CardVariant = "default" | "flat" | "interactive";
 
 /**
- * The product surface.
+ * The product surface: one step up the graphite ramp and a hairline.
  *
- * `.surface` already paints the whole edge treatment — an inset hairline, the
- * card gradient, the sheen and `--elev-1` — as one box-shadow stack. This used
- * to add `border` and `shadow-[var(--elev-1)]` on top, and because a Tailwind
- * `shadow-*` utility *replaces* box-shadow rather than adding to it, the inset
- * hairline and the sheen were being thrown away and redrawn as a flat hard
- * border. That is most of why cards read as generic. Neither is set here now.
+ * `.surface` draws the hairline as an inset box-shadow, so do not add a
+ * `border` or a Tailwind `shadow-*` on top: the utility replaces the whole
+ * box-shadow and the hairline disappears.
  */
 const variantClass: Record<CardVariant, string> = {
   default: "surface",
@@ -26,7 +23,7 @@ export function Card({
 }: React.ComponentProps<"div"> & { variant?: CardVariant }) {
   return (
     <div
-      className={cn(variantClass[variant], "grain rounded-[var(--r-lg)]", className)}
+      className={cn(variantClass[variant], "rounded-[var(--r-lg)]", className)}
       {...props}
     />
   );
@@ -43,7 +40,7 @@ export function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
 export function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
-      className={cn("text-[0.8125rem] leading-relaxed text-[var(--text-secondary)]", className)}
+      className={cn("text-[0.875rem] leading-5 text-[var(--text-secondary)]", className)}
       {...props}
     />
   );
@@ -58,7 +55,7 @@ export function CardFooter({ className, ...props }: React.ComponentProps<"div">)
   return (
     <div
       className={cn(
-        "flex items-center gap-3 border-t border-[var(--hairline)] px-5 py-3.5",
+        "flex items-center gap-3 border-t border-[var(--hairline)] px-5 py-3",
         className,
       )}
       {...props}

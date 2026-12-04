@@ -9,20 +9,18 @@ export type SidebarBrandProps = {
 };
 
 /**
- * Tightened from a 40px tile to 28px: at the top of a 264px rail the old mark
- * was competing with the page title for first read. The subtitle is mono now,
- * which is what separates the product name from the app name without needing a
- * second weight or colour.
+ * Product name in the interface face with its mark beside it. The mark is
+ * neutral: the accent in the sidebar belongs to the active row.
  */
 export function SidebarBrand({ logo, title, subtitle, className }: SidebarBrandProps) {
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
-      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-[var(--accent-soft)] text-[var(--accent)] shadow-[inset_0_0_0_1px_var(--hairline)]">
+      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--r-sm)] bg-[var(--surface-2)] text-[var(--text)] shadow-[inset_0_0_0_1px_var(--hairline)]">
         {logo}
       </div>
       <div className="flex min-w-0 flex-col leading-tight">
-        <p className="truncate font-display text-sm font-semibold tracking-tight">{title}</p>
-        {subtitle ? <p className="meta truncate text-[0.625rem]">{subtitle}</p> : null}
+        <p className="truncate text-[0.9375rem] font-medium leading-5">{title}</p>
+        {subtitle ? <p className="truncate text-[0.75rem] leading-4 text-[var(--text-muted)]">{subtitle}</p> : null}
       </div>
     </div>
   );

@@ -14,12 +14,12 @@ function MenuIcon() {
   return (
     <svg
       aria-hidden
-      width="17"
-      height="17"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.5"
       strokeLinecap="round"
     >
       <path d="M4 7h16M4 12h16M4 17h16" />
@@ -67,7 +67,7 @@ export function AppHeader({
     <header
       className={cn(
         "sticky top-0 z-20 flex h-14 shrink-0 items-center gap-3 px-4 sm:px-6",
-        "border-b border-[var(--hairline)] bg-[var(--bg)]/70 backdrop-blur-xl",
+        "border-b border-[var(--hairline)] bg-[var(--bg)]",
         className,
       )}
     >
@@ -84,13 +84,13 @@ export function AppHeader({
 
       {breadcrumb && breadcrumb.length > 0 ? (
         <nav aria-label="Breadcrumb" className="hidden min-w-0 flex-1 lg:block">
-          <ol className="flex items-center gap-1.5 text-[0.8125rem]">
+          <ol className="flex items-center gap-2 text-[0.875rem]">
             {breadcrumb.map((crumb, i) => {
               const last = i === breadcrumb.length - 1;
               return (
-                <li key={`${crumb.label}-${i}`} className="flex min-w-0 items-center gap-1.5">
+                <li key={`${crumb.label}-${i}`} className="flex min-w-0 items-center gap-2">
                   {i > 0 ? (
-                    <span aria-hidden className="text-[var(--text-muted)] opacity-50">
+                    <span aria-hidden className="text-[var(--text-muted)]">
                       /
                     </span>
                   ) : null}
@@ -129,14 +129,14 @@ export function AppHeader({
           type="button"
           onClick={onCommandClick}
           aria-label="Open command palette"
-          className="focusable hidden h-8 items-center gap-2 rounded-[var(--r-sm)] px-2.5 text-[0.75rem] text-[var(--text-muted)] shadow-[inset_0_0_0_1px_var(--hairline)] transition-colors hover:text-[var(--text)] hover:shadow-[inset_0_0_0_1px_var(--hairline-strong)] sm:inline-flex"
+          className="focusable hidden h-8 w-56 items-center gap-2 rounded-[var(--r-sm)] px-3 text-[0.8125rem] text-[var(--text-muted)] shadow-[inset_0_0_0_1px_var(--hairline)] transition-colors hover:text-[var(--text)] hover:shadow-[inset_0_0_0_1px_var(--hairline-strong)] sm:inline-flex"
         >
-          <span>Search</span>
+          <span className="flex-1 text-left">Search</span>
           <Kbd>⌘K</Kbd>
         </button>
       ) : null}
 
-      {actions ? <div className="flex shrink-0 items-center gap-1.5">{actions}</div> : null}
+      {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
     </header>
   );
 }

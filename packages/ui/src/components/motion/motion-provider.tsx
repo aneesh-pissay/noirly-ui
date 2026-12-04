@@ -16,11 +16,11 @@ import { useSpotlight } from "../../hooks/use-spotlight.js";
  * Also the host for `useSpotlight()`: it is the one client component that
  * wraps every route, and the hook returns void and holds no state, so calling
  * it here costs no render — not even when the pointer moves. Pass
- * `spotlight={false}` to leave the pointer light out.
+ * `spotlight` to opt into the pointer light; it is off by default since 0.4.0.
  */
 export function MotionProvider({
   children,
-  spotlight = true,
+  spotlight = false,
 }: {
   children: ReactNode;
   spotlight?: boolean;

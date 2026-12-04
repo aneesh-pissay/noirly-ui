@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "../../lib/utils.js";
 
 export type PageHeaderProps = {
-  /** Mono eyebrow above the title — section, count, or status. */
+  /** Small muted line above the title: section, count, or period. */
   eyebrow?: string;
   /** @deprecated Use `eyebrow`. Kept so existing callers keep rendering. */
   kicker?: string;
@@ -37,20 +37,20 @@ export function PageHeader({
     <div className={cn("flex flex-col", className)}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-5">
         <div className="min-w-0 flex-1">
-          {label ? <p className="eyebrow mb-2.5">{label}</p> : null}
+          {label ? <p className="eyebrow mb-2">{label}</p> : null}
           <h1 className="page-title">{title}</h1>
           {lead ? (
-            <p className="mt-2 max-w-[52ch] text-[0.875rem] leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-2 max-w-[36rem] text-[0.9375rem] leading-6 text-[var(--text-secondary)]">
               {lead}
             </p>
           ) : null}
         </div>
         {action ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-2.5">{action}</div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div>
         ) : null}
       </div>
 
-      <div className="rule-soft" />
+      <div className="rule" />
 
       {toolbar ? <div className="pt-4">{toolbar}</div> : null}
     </div>

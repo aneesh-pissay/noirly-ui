@@ -18,6 +18,10 @@ export const Secondary: Story = {
   args: { variant: "secondary", children: "Secondary" },
 };
 
+export const Large: Story = {
+  args: { size: "lg", children: "Large" },
+};
+
 export const Ghost: Story = {
   args: { variant: "ghost", children: "Ghost" },
 };

@@ -37,7 +37,7 @@ export function Tabs({ items, activeId, onSelect, className, ...rest }: TabsProp
           <>
             {item.label}
             {typeof item.count === "number" ? (
-              <span className="ml-1.5 font-mono text-[0.625rem] tabular-nums opacity-60">
+              <span className="ml-2 font-mono text-[0.75rem] tabular-nums text-[var(--text-muted)]">
                 {item.count}
               </span>
             ) : null}

@@ -11,9 +11,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    logo: (
-      <span className="font-mono text-xs font-bold tracking-[0.08em]">NF</span>
-    ),
+    logo: <span className="font-display text-[0.9375rem] font-medium">F</span>,
     title: "Noirly Flow",
     subtitle: "Workspace",
   },

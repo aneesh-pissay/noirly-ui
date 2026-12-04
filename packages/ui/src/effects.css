@@ -4,7 +4,8 @@
    base/utilities, and an unlayered rule beats every layer regardless of
    specificity — which is how `cursor: none` wins over `.cursor-pointer` and
    the base `button { cursor: pointer }` without a single !important.
-   Every colour derives from the active palette, so all seven themes work.
+   All three are opt-in since 0.4.0: <NoirlyExperience> leaves them off, and
+   they are neutral rather than accent-coloured when switched on.
 
    Import after `@noirly-dev/ui/styles.css`, or load it lazily after first
    paint to keep it out of the render-blocking CSS.
@@ -18,12 +19,12 @@
 
   /* Taken from the live palette rather than hard-coded, so the cursor matches
      the accent the rest of the page is already using and all seven themes work
-     in both schemes. The literal fallback is the reference gold; the alpha
-     steps below are the specified 0.07 / 0.12 / 0.15. */
-  --cursor-gold: var(--accent, #c9a44a);
-  --spotlight-tint: color-mix(in srgb, var(--cursor-gold) 7%, transparent);
-  --tilt-specular: color-mix(in srgb, var(--cursor-gold) 12%, transparent);
-  --cursor-ring-fill: color-mix(in srgb, var(--cursor-gold) 15%, transparent);
+     in both schemes. Neutral since 0.4.0: the accent is kept for where you
+     are, not for the pointer. */
+  --cursor-gold: var(--text, #ededed);
+  --spotlight-tint: color-mix(in srgb, var(--text, #ededed) 3%, transparent);
+  --tilt-specular: transparent;
+  --cursor-ring-fill: color-mix(in srgb, var(--cursor-gold) 10%, transparent);
 }
 
 /* ==========================================================================

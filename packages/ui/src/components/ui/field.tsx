@@ -35,11 +35,11 @@ export function FormField({
   const help = error ?? hint;
 
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
+    <div className={cn("flex flex-col gap-2", className)}>
       <Label htmlFor={htmlFor}>
         {label}
         {required ? (
-          <span aria-hidden className="ml-1 text-[var(--accent)]">
+          <span aria-hidden className="ml-1 text-[var(--text-muted)]">
             *
           </span>
         ) : null}
